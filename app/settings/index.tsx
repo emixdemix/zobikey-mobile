@@ -118,8 +118,7 @@ export default function SettingsScreen() {
         setShowPushBlockedModal(true);
         return;
       }
-      const fcmToken = await requestAndRegisterPushToken();
-      const granted = !!fcmToken;
+      const { granted } = await requestAndRegisterPushToken();
       await markPushPermissionAsked(granted);
       const [refreshedOs, refreshedApp] = await Promise.all([
         getOsPushPermissionStatus(),
@@ -306,6 +305,18 @@ export default function SettingsScreen() {
       console.error("[settings/disconnect]", err);
     } finally {
       setDisconnecting(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      const token = await loadSessionToken();
+      if (token) await api.logout(token);
+    } catch (err) {
+      console.error("[settings/logout]", err);
+    } finally {
+      await clearSessionToken();
+      router.replace("/");
     }
   };
 
@@ -512,6 +523,24 @@ export default function SettingsScreen() {
           )}
         </View>
 
+        <View style={[styles.infoCard, styles.connectSection, { borderColor: colors.border }]}>
+          <Text style={[styles.connectTitle, { color: colors.text }]}>
+            {t("settingsSessionTitle")}
+          </Text>
+          <Text style={[styles.connectDescription, { color: colors.textMuted }]}>
+            {t("settingsSessionDescription")}
+          </Text>
+          <TouchableOpacity
+            activeOpacity={0.7}
+            onPress={handleLogout}
+            style={[styles.logoutButton, { borderColor: colors.error }]}
+          >
+            <Text style={[styles.logoutText, { color: colors.error }]}>
+              logout
+            </Text>
+          </TouchableOpacity>
+        </View>
+
         {alreadyLinked && (
           <View style={[styles.infoCard, { borderColor: colors.border }]}>
             <Text style={[styles.connectTitle, { color: colors.text }]}>{t("settingsTwoFactorTitle")}</Text>
@@ -575,6 +604,31 @@ export default function SettingsScreen() {
               {t("settingsNotificationsBlockedHint")}
             </Text>
           )}
+        </View>
+
+        <View style={[styles.infoCard, { borderColor: colors.border }]}>
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>{t("settingsLegalTitle")}</Text>
+          <TouchableOpacity
+            activeOpacity={0.7}
+            onPress={() => Linking.openURL("https://www.zobiki.com/terms")}
+            style={styles.legalRow}
+          >
+            <Text style={[styles.legalLink, { color: colors.primary }]}>{t("settingsLegalTerms")}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            activeOpacity={0.7}
+            onPress={() => Linking.openURL("https://www.zobiki.com/privacy-policy")}
+            style={styles.legalRow}
+          >
+            <Text style={[styles.legalLink, { color: colors.primary }]}>{t("settingsLegalPrivacy")}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            activeOpacity={0.7}
+            onPress={() => Linking.openURL("https://www.sideoslab.com/imprint")}
+            style={styles.legalRow}
+          >
+            <Text style={[styles.legalLink, { color: colors.primary }]}>{t("settingsLegalImpressum")}</Text>
+          </TouchableOpacity>
         </View>
 
         <View style={styles.actions}>
@@ -763,6 +817,19 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     textAlign: "center",
   },
+  logoutButton: {
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    alignSelf: "center",
+    marginBottom: 20,
+  },
+  logoutText: {
+    fontSize: 14,
+    fontWeight: "600",
+    textAlign: "center",
+  },
   section: {
     width: "100%",
     marginBottom: 20,
@@ -841,6 +908,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 16,
+  },
+  legalRow: {
+    paddingVertical: 8,
+  },
+  legalLink: {
+    fontSize: 14,
+    fontWeight: "500",
   },
   cameraContainer: {
     flex: 1,

@@ -164,6 +164,8 @@
   "settingsDisconnectButton": "Scollega dispositivo",
   "settingsDisconnectTitle": "Scollega",
   "settingsDisconnectConfirm": "Questo scollegherà il tuo dispositivo dall'account web. Dovrai scansionare un nuovo codice QR per ricollegarti.",
+  "settingsSessionTitle": "Sessione",
+  "settingsSessionDescription": "Esci da questo dispositivo. Le tue chiavi e le impostazioni di connessione restano sul dispositivo.",
   "upgradeSuccessTitle": "Grazie!",
   "upgradeSuccessMessage": "Il tuo piano è stato aggiornato con successo. Goditi le nuove funzionalità.",
   "upgradeSuccessButton": "Torna alla home",
@@ -204,7 +206,7 @@
   "settingsLanguageIT": "Italiano",
   "pushPromptTitle": "Resta aggiornato",
   "pushPromptBody": "Consenti a Zobiki di inviare notifiche per approvare gli accessi al web e ricevere avvisi di backup anche quando l'app è chiusa.",
-  "pushPromptContinue": "Attiva le notifiche",
+  "pushPromptContinue": "Attiva",
   "pushPromptSkip": "Non ora",
   "settingsNotificationsTitle": "Notifiche",
   "settingsNotificationsDescription": "Ricevi avvisi per accessi web e attività di backup anche quando l'app è chiusa.",
@@ -212,5 +214,9 @@
   "settingsNotificationsDisabled": "Disattivate",
   "settingsNotificationsEnableButton": "Attiva le notifiche",
   "settingsNotificationsBlockedHint": "Le notifiche sono bloccate. Apri le impostazioni di sistema per consentire a Zobiki di inviare notifiche.",
-  "settingsNotificationsOpenSettings": "Apri impostazioni"
+  "settingsNotificationsOpenSettings": "Apri impostazioni",
+  "settingsLegalTitle": "Informazioni legali",
+  "settingsLegalTerms": "Termini e condizioni",
+  "settingsLegalPrivacy": "Informativa sulla privacy",
+  "settingsLegalImpressum": "Impressum"
 }

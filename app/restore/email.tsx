@@ -12,6 +12,7 @@ import { useTheme } from "@/lib/theme";
 import { t, getLocale } from "@/lib/i18n";
 import * as api from "@/lib/api";
 import { saveSessionToken } from "@/lib/session";
+import { syncPushTokenWithBackend } from "@/lib/push";
 
 export default function RestoreEmailScreen() {
   const router = useRouter();
@@ -62,6 +63,10 @@ export default function RestoreEmailScreen() {
       const result = await api.verifyOtp(email.trim().toLowerCase(), code, "restore");
       if (result.status === "success") {
         await saveSessionToken(result.token);
+        syncPushTokenWithBackend(result.token, { forceIfNotSent: true }).catch(
+          (err) =>
+            console.error("[restore/email] syncPushTokenWithBackend failed", err),
+        );
         router.replace("/restore/upload");
       } else {
         setOtpError(t("otpInvalid"));

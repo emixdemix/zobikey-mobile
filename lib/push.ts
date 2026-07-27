@@ -70,34 +70,42 @@ export async function getOsPushPermissionStatus(): Promise<PermissionStatus> {
   }
 }
 
-async function requestOsPermission(): Promise<boolean> {
-  if (Platform.OS === "android") {
-    if (typeof Platform.Version === "number" && Platform.Version >= 33) {
-      const result = await PermissionsAndroid.request(
-        "android.permission.POST_NOTIFICATIONS" as any,
-      );
-      return result === PermissionsAndroid.RESULTS.GRANTED;
+export async function requestPushPermission(): Promise<boolean> {
+  try {
+    if (Platform.OS === "android") {
+      if (typeof Platform.Version === "number" && Platform.Version >= 33) {
+        const result = await PermissionsAndroid.request(
+          "android.permission.POST_NOTIFICATIONS" as any,
+        );
+        return result === PermissionsAndroid.RESULTS.GRANTED;
+      }
+      return true;
     }
-    return true;
-  }
 
-  const status = await requestPermissionModular(getMessaging());
-  return (
-    status === AuthorizationStatus.AUTHORIZED ||
-    status === AuthorizationStatus.PROVISIONAL ||
-    status === AuthorizationStatus.EPHEMERAL
-  );
+    const status = await requestPermissionModular(getMessaging());
+    return (
+      status === AuthorizationStatus.AUTHORIZED ||
+      status === AuthorizationStatus.PROVISIONAL ||
+      status === AuthorizationStatus.EPHEMERAL
+    );
+  } catch (err) {
+    console.error("[push] requestPushPermission failed", err);
+    return false;
+  }
 }
 
-export async function requestAndRegisterPushToken(): Promise<string | null> {
+export async function requestAndRegisterPushToken(): Promise<{
+  granted: boolean;
+  token: string | null;
+}> {
+  const granted = await requestPushPermission();
+  if (!granted) return { granted: false, token: null };
   try {
-    const granted = await requestOsPermission();
-    if (!granted) return null;
     const token = await getToken(getMessaging());
-    return token || null;
+    return { granted: true, token: token || null };
   } catch (err) {
-    console.error("[push] requestAndRegisterPushToken failed", err);
-    return null;
+    console.error("[push] getToken failed", err);
+    return { granted: true, token: null };
   }
 }
 

@@ -4,7 +4,7 @@ import * as LocalAuthentication from "expo-local-authentication";
 import { useTheme } from "@/lib/theme";
 import GradientButton from "./GradientButton";
 
-const LOCK_THRESHOLD_MS = 5000;
+const LOCK_THRESHOLD_MS = 10 * 60_000;
 
 export default function BiometricLock({ children }: { children: React.ReactNode }) {
   const colors = useTheme();
@@ -46,10 +46,10 @@ export default function BiometricLock({ children }: { children: React.ReactNode 
 
   useEffect(() => {
     const subscription = AppState.addEventListener("change", (nextState: AppStateStatus) => {
-      if (appState.current === "active" && nextState.match(/inactive|background/)) {
+      if (appState.current === "active" && nextState === "background") {
         backgroundAtRef.current = Date.now();
       }
-      if (appState.current.match(/inactive|background/) && nextState === "active") {
+      if (appState.current === "background" && nextState === "active") {
         const elapsed = backgroundAtRef.current ? Date.now() - backgroundAtRef.current : Infinity;
         backgroundAtRef.current = null;
         if (elapsed >= LOCK_THRESHOLD_MS) {
@@ -63,26 +63,34 @@ export default function BiometricLock({ children }: { children: React.ReactNode 
     return () => subscription.remove();
   }, [authenticate]);
 
-  if (!locked) {
-    return <>{children}</>;
-  }
-
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <Text style={[styles.icon]}>🔒</Text>
-      <Text style={[styles.title, { color: colors.text }]}>Zobiki is locked</Text>
-      <Text style={[styles.subtitle, { color: colors.textMuted }]}>
-        Authenticate to continue
-      </Text>
-      {error && <Text style={[styles.error, { color: colors.error }]}>{error}</Text>}
-      <GradientButton title="Unlock" onPress={authenticate} />
+    <View style={styles.root}>
+      {children}
+      {locked && (
+        <View style={[styles.container, { backgroundColor: colors.background }]}>
+          <Text style={[styles.icon]}>🔒</Text>
+          <Text style={[styles.title, { color: colors.text }]}>Zobiki is locked</Text>
+          <Text style={[styles.subtitle, { color: colors.textMuted }]}>
+            Authenticate to continue
+          </Text>
+          {error && <Text style={[styles.error, { color: colors.error }]}>{error}</Text>}
+          <GradientButton title="Unlock" onPress={authenticate} />
+        </View>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  root: {
     flex: 1,
+  },
+  container: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
     justifyContent: "center",
     alignItems: "center",
     padding: 32,

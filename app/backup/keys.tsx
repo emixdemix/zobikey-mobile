@@ -330,7 +330,8 @@ export default function BackupKeysScreen() {
     let encryptedValue: number[];
     try {
       encryptedValue = encrypt(bytes, snapshot.capturedRGBAs);
-    } catch {
+    } catch (err) {
+      console.error("[backup/keys] encrypt failed", err);
       setFeedback({ kind: "error", message: t("keysStoreError") });
       return;
     }
@@ -371,9 +372,11 @@ export default function BackupKeysScreen() {
       } else if (result.status === "plan_limit") {
         promptUpgrade("upgradeModalKeysMessage");
       } else {
+        console.error("[backup/keys] storeKey returned", result);
         setFeedback({ kind: "error", message: t("keysStoreError") });
       }
-    } catch {
+    } catch (err) {
+      console.error("[backup/keys] storeKey threw", err);
       setFeedback({ kind: "error", message: t("keysStoreError") });
     } finally {
       setStoring(false);

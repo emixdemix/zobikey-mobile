@@ -47,8 +47,7 @@ export default function PushPermissionPrompt() {
     if (busy) return;
     setBusy(true);
     try {
-      const token = await requestAndRegisterPushToken();
-      const granted = !!token;
+      const { granted } = await requestAndRegisterPushToken();
       await markPushPermissionAsked(granted);
       if (granted) {
         const session = await ensureSessionToken();
@@ -96,7 +95,12 @@ export default function PushPermissionPrompt() {
               style={[styles.skipBtn, { borderColor: colors.border }]}
               activeOpacity={0.7}
             >
-              <Text style={[styles.skipText, { color: colors.textMuted }]}>
+              <Text
+                style={[styles.skipText, { color: colors.textMuted }]}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.8}
+              >
                 {t("pushPromptSkip")}
               </Text>
             </TouchableOpacity>
@@ -113,7 +117,12 @@ export default function PushPermissionPrompt() {
                 end={{ x: 1, y: 0 }}
                 style={styles.enableBtn}
               >
-                <Text style={styles.enableText}>
+                <Text
+                  style={styles.enableText}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.8}
+                >
                   {t("pushPromptContinue")}
                 </Text>
               </LinearGradient>
@@ -167,31 +176,38 @@ const styles = StyleSheet.create({
   },
   actions: {
     flexDirection: "row",
-    alignItems: "center",
+    alignItems: "stretch",
     justifyContent: "center",
     gap: 12,
     width: "100%",
   },
   skipBtn: {
+    flex: 1,
     borderWidth: 1,
     borderRadius: 999,
     paddingVertical: 12,
-    paddingHorizontal: 24,
+    paddingHorizontal: 12,
+    alignItems: "center",
+    justifyContent: "center",
   },
   skipText: {
     fontSize: 13,
     fontWeight: "700",
     textTransform: "uppercase",
     letterSpacing: 1,
+    textAlign: "center",
   },
   enableBtnWrapper: {
+    flex: 1,
     borderRadius: 999,
     overflow: "hidden",
   },
   enableBtn: {
     paddingVertical: 12,
-    paddingHorizontal: 28,
+    paddingHorizontal: 12,
     borderRadius: 999,
+    alignItems: "center",
+    justifyContent: "center",
   },
   enableText: {
     color: "#FFFFFF",
@@ -199,5 +215,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     textTransform: "uppercase",
     letterSpacing: 1,
+    textAlign: "center",
   },
 });

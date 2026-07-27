@@ -33,7 +33,6 @@ import { decrypt, encrypt } from "@/lib/imageCipher";
 import { bytesToText, textToBytes } from "@/lib/imageProcessing";
 import {
   parseDocumentBytes,
-  formatBytes,
   type DocumentPayload,
 } from "@/lib/documentCodec";
 import * as api from "@/lib/api";
@@ -176,8 +175,8 @@ export default function RestoreKeysScreen() {
     const key = list.keys[idx];
     try {
       const bytes = decrypt(key.encryptedValue, list.capturedRGBAs);
-      if (key.type === "document") {
-        const payload = parseDocumentBytes(bytes);
+      const payload = parseDocumentBytes(bytes);
+      if (key.type === "document" || payload) {
         if (!payload) {
           setDecryptError(t("restoreKeysDocumentInvalid"));
           return;
@@ -399,14 +398,18 @@ export default function RestoreKeysScreen() {
       ? list.keys[selectedIdx]
       : null;
 
-  const isEditable =
-    selectedKey?.type === "hex" ||
-    selectedKey?.type === "seed12" ||
-    selectedKey?.type === "seed24" ||
-    selectedKey?.type === "text" ||
-    !selectedKey?.type;
+  const isDocument =
+    selectedKey?.type === "document" || decryptedDocument !== null;
 
-  const isCopyable = selectedKey?.type !== "document";
+  const isEditable =
+    !isDocument &&
+    (selectedKey?.type === "hex" ||
+      selectedKey?.type === "seed12" ||
+      selectedKey?.type === "seed24" ||
+      selectedKey?.type === "text" ||
+      !selectedKey?.type);
+
+  const isCopyable = !isDocument;
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -602,7 +605,7 @@ export default function RestoreKeysScreen() {
                     <View style={[styles.decryptedSection, { borderTopColor: colors.border }]}>
                       {decryptError ? (
                         <Text style={[styles.errorText, { color: colors.error }]}>{decryptError}</Text>
-                      ) : key.type === "qrcode" && decrypted ? (
+                      ) : isDocument ? null : key.type === "qrcode" && decrypted ? (
                         <View style={[styles.qrDisplayBox, { backgroundColor: "#FFFFFF", borderColor: colors.border }]}>
                           <View style={styles.qrCodeWrapper}>
                             <QRCode
@@ -617,18 +620,6 @@ export default function RestoreKeysScreen() {
                               {decrypted}
                             </Text>
                           </View>
-                        </View>
-                      ) : key.type === "document" && decryptedDocument ? (
-                        <View style={[styles.docDisplayBox, { backgroundColor: colors.background, borderColor: colors.border }]}>
-                          <Text style={[styles.docDisplayName, { color: colors.text }]} numberOfLines={3}>
-                            {decryptedDocument.filename}
-                          </Text>
-                          <Text style={[styles.docDisplayMeta, { color: colors.textMuted }]}>
-                            {t("restoreKeysDocumentMime")}: {decryptedDocument.mime || "application/octet-stream"}
-                          </Text>
-                          <Text style={[styles.docDisplayMeta, { color: colors.textMuted }]}>
-                            {t("restoreKeysDocumentSize")}: {formatBytes(decryptedDocument.bytes.length)}
-                          </Text>
                         </View>
                       ) : key.type === "seed12" ||
                         key.type === "seed24" ? (
@@ -666,7 +657,7 @@ export default function RestoreKeysScreen() {
                             color={colors.error}
                           />
                         </TouchableOpacity>
-                        {key.type === "document" ? (
+                        {isDocument ? (
                           <TouchableOpacity
                             onPress={handleSaveDocument}
                             disabled={!decryptedDocument}
@@ -866,19 +857,6 @@ const styles = StyleSheet.create({
     padding: 8,
     backgroundColor: "#FFFFFF",
     borderRadius: 8,
-  },
-  docDisplayBox: {
-    borderWidth: 1,
-    borderRadius: 12,
-    padding: 14,
-    gap: 6,
-  },
-  docDisplayName: {
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  docDisplayMeta: {
-    fontSize: 12,
   },
   docSaveBtnWrapper: {
     marginLeft: "auto",

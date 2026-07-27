@@ -135,8 +135,7 @@ function withCopyKeystore(config, keystorePath) {
 
 const withAndroidReleaseSigning = (config, props) => {
   const opts = props || {};
-  const keystorePath =
-    opts.keystorePath || "./keystore/zobikey-upload-key.keystore";
+  const keystorePath = opts.keystorePath || "./keystore/zobikey.keystore";
   const propertiesPath =
     opts.propertiesPath || "./keystore/keystore.properties";
 

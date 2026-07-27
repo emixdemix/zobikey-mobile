@@ -13,12 +13,28 @@ export default function OtpInput({ length = 6, onComplete }: Props) {
   const refs = useRef<(TextInput | null)[]>([]);
 
   const handleChange = (index: number, value: string) => {
-    if (!/^\d*$/.test(value)) return;
+    const digits = value.replace(/\D/g, "");
+    if (!digits && value.length > 0) return;
+
     const next = [...values];
-    next[index] = value.slice(-1);
+
+    if (digits.length > 1) {
+      for (let i = 0; i < digits.length && index + i < length; i++) {
+        next[index + i] = digits[i];
+      }
+      const focusIdx = Math.min(index + digits.length, length - 1);
+      setValues(next);
+      refs.current[focusIdx]?.focus();
+      if (next.every((v) => v.length === 1)) {
+        onComplete(next.join(""));
+      }
+      return;
+    }
+
+    next[index] = digits.slice(-1);
     setValues(next);
 
-    if (value && index < length - 1) {
+    if (digits && index < length - 1) {
       refs.current[index + 1]?.focus();
     }
 
@@ -45,9 +61,11 @@ export default function OtpInput({ length = 6, onComplete }: Props) {
           onChangeText={(v) => handleChange(i, v)}
           onKeyPress={({ nativeEvent }) => handleKeyPress(i, nativeEvent.key)}
           keyboardType="number-pad"
-          maxLength={1}
+          maxLength={length}
           style={[styles.input, { borderColor: colors.primary, color: colors.text }]}
           selectTextOnFocus
+          textContentType="oneTimeCode"
+          autoComplete="sms-otp"
         />
       ))}
     </View>

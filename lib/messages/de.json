@@ -164,6 +164,8 @@
   "settingsDisconnectButton": "Gerät trennen",
   "settingsDisconnectTitle": "Trennen",
   "settingsDisconnectConfirm": "Dies trennt Ihr Gerät vom Web-Konto. Sie müssen einen neuen QR-Code scannen, um erneut zu verbinden.",
+  "settingsSessionTitle": "Sitzung",
+  "settingsSessionDescription": "Auf diesem Gerät abmelden. Ihre Schlüssel und Verbindungseinstellungen bleiben auf dem Gerät.",
   "upgradeSuccessTitle": "Vielen Dank!",
   "upgradeSuccessMessage": "Ihr Tarif wurde erfolgreich aktualisiert. Genießen Sie Ihre neuen Funktionen.",
   "upgradeSuccessButton": "Zurück zur Startseite",
@@ -204,7 +206,7 @@
   "settingsLanguageIT": "Italiano",
   "pushPromptTitle": "Bleiben Sie informiert",
   "pushPromptBody": "Erlauben Sie Zobiki, Benachrichtigungen zu senden, damit Sie Web-Anmeldungen bestätigen und Backup-Hinweise erhalten, auch wenn die App geschlossen ist.",
-  "pushPromptContinue": "Benachrichtigungen aktivieren",
+  "pushPromptContinue": "Aktivieren",
   "pushPromptSkip": "Jetzt nicht",
   "settingsNotificationsTitle": "Benachrichtigungen",
   "settingsNotificationsDescription": "Erhalten Sie Hinweise zu Web-Anmeldungen und Backup-Aktivitäten, auch wenn die App geschlossen ist.",
@@ -212,5 +214,9 @@
   "settingsNotificationsDisabled": "Deaktiviert",
   "settingsNotificationsEnableButton": "Benachrichtigungen aktivieren",
   "settingsNotificationsBlockedHint": "Benachrichtigungen sind blockiert. Öffnen Sie die Systemeinstellungen, um Zobiki Benachrichtigungen zu erlauben.",
-  "settingsNotificationsOpenSettings": "Einstellungen öffnen"
+  "settingsNotificationsOpenSettings": "Einstellungen öffnen",
+  "settingsLegalTitle": "Rechtliches",
+  "settingsLegalTerms": "Allgemeine Geschäftsbedingungen",
+  "settingsLegalPrivacy": "Datenschutzerklärung",
+  "settingsLegalImpressum": "Impressum"
 }

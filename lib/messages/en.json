@@ -164,6 +164,8 @@
   "settingsDisconnectButton": "Disconnect device",
   "settingsDisconnectTitle": "Disconnect",
   "settingsDisconnectConfirm": "This will unlink your device from the web account. You will need to scan a new QR code to reconnect.",
+  "settingsSessionTitle": "Session",
+  "settingsSessionDescription": "Sign out of this device. Your keys and connection settings stay on the device.",
   "upgradeSuccessTitle": "Thank you!",
   "upgradeSuccessMessage": "Your plan has been upgraded successfully. Enjoy your new features.",
   "upgradeSuccessButton": "Back to home",
@@ -204,7 +206,7 @@
   "settingsLanguageIT": "Italiano",
   "pushPromptTitle": "Stay informed",
   "pushPromptBody": "Allow Zobiki to send notifications so you can approve web logins and get backup alerts even when the app is closed.",
-  "pushPromptContinue": "Enable notifications",
+  "pushPromptContinue": "Enable",
   "pushPromptSkip": "Not now",
   "settingsNotificationsTitle": "Notifications",
   "settingsNotificationsDescription": "Receive alerts for web logins and backup activity even when the app is closed.",
@@ -212,5 +214,9 @@
   "settingsNotificationsDisabled": "Disabled",
   "settingsNotificationsEnableButton": "Enable notifications",
   "settingsNotificationsBlockedHint": "Notifications are blocked. Open system settings to allow Zobiki to send notifications.",
-  "settingsNotificationsOpenSettings": "Open settings"
+  "settingsNotificationsOpenSettings": "Open settings",
+  "settingsLegalTitle": "Legal",
+  "settingsLegalTerms": "Terms and conditions",
+  "settingsLegalPrivacy": "Privacy policy",
+  "settingsLegalImpressum": "Impressum"
 }

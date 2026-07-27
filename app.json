@@ -38,12 +38,16 @@
       "expo-image-picker",
       "expo-asset",
       "./plugins/withAndroidReleaseSigning",
+      "./plugins/withRNFBNonModularHeaders",
       "@react-native-firebase/app",
       "@react-native-firebase/messaging",
       [
         "expo-build-properties",
         {
-          "ios": { "useFrameworks": "static" }
+          "ios": {
+            "useFrameworks": "static",
+            "buildReactNativeFromSource": true
+          }
         }
       ]
     ]

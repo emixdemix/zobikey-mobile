@@ -3,7 +3,7 @@
     "name": "Zobiki",
     "slug": "zobikey-mobile",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
@@ -39,6 +39,7 @@
       "expo-asset",
       "./plugins/withAndroidReleaseSigning",
       "./plugins/withRNFBNonModularHeaders",
+      "./plugins/withAndroidLargeScreenSupport",
       "@react-native-firebase/app",
       "@react-native-firebase/messaging",
       [

@@ -19,6 +19,9 @@
       "googleServicesFile": "./firebase/GoogleService-Info.plist",
       "entitlements": {
         "aps-environment": "development"
+      },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {

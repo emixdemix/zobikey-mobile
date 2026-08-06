@@ -7,6 +7,7 @@ import {
   getToken,
   hasPermission as hasPermissionModular,
   onTokenRefresh as onTokenRefreshModular,
+  registerDeviceForRemoteMessages as registerDeviceForRemoteMessagesModular,
   requestPermission as requestPermissionModular,
 } from "@react-native-firebase/messaging";
 
@@ -94,6 +95,15 @@ export async function requestPushPermission(): Promise<boolean> {
   }
 }
 
+async function ensureRegisteredForRemoteMessages(): Promise<void> {
+  if (Platform.OS !== "ios") return;
+  try {
+    await registerDeviceForRemoteMessagesModular(getMessaging());
+  } catch (err) {
+    console.error("[push] registerDeviceForRemoteMessages failed", err);
+  }
+}
+
 export async function requestAndRegisterPushToken(): Promise<{
   granted: boolean;
   token: string | null;
@@ -101,6 +111,7 @@ export async function requestAndRegisterPushToken(): Promise<{
   const granted = await requestPushPermission();
   if (!granted) return { granted: false, token: null };
   try {
+    await ensureRegisteredForRemoteMessages();
     const token = await getToken(getMessaging());
     return { granted: true, token: token || null };
   } catch (err) {
@@ -117,6 +128,7 @@ export async function syncPushTokenWithBackend(
     const status = await getPushPermissionStatus();
     if (status !== "granted") return;
 
+    await ensureRegisteredForRemoteMessages();
     const fcmToken = await getToken(getMessaging());
     if (!fcmToken) return;
 

@@ -16,7 +16,10 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.zobiki.app",
-      "googleServicesFile": "./firebase/GoogleService-Info.plist"
+      "googleServicesFile": "./firebase/GoogleService-Info.plist",
+      "entitlements": {
+        "aps-environment": "development"
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -36,6 +39,12 @@
       "expo-secure-store",
       "expo-local-authentication",
       "expo-image-picker",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Zobiki uses the camera to scan QR codes so you can back up or restore your keys, for example by scanning a QR code shown on another device to import your keys into this one."
+        }
+      ],
       "expo-asset",
       "./plugins/withAndroidReleaseSigning",
       "./plugins/withRNFBNonModularHeaders",
@@ -50,7 +59,8 @@
             "buildReactNativeFromSource": true
           }
         }
-      ]
+      ],
+      "react-native-edge-to-edge"
     ]
   }
 }
